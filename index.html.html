@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B.Sc. HIM Feedback — AIPH&HA Amity</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1F3864;--navy2:#2E5496;--sky:#D6E4F0;--skyL:#EBF3FB;
+  --red:#C00000;--green:#375623;--gfill:#E2EFDA;
+  --gray:#595959;--lgray:#f2f4f8;--border:#dde3ed;
+  --white:#fff;--stripe:#f7f9fc;
+  --font:'Segoe UI',Arial,sans-serif;
+}
+body{font-family:var(--font);background:#f0f4fa;color:#222;font-size:14px;min-height:100vh}
+
+/* ── NAV ── */
+.topbar{background:var(--navy);color:#fff;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px #0003}
+.topbar h1{font-size:15px;font-weight:600;letter-spacing:.3px}
+.topbar .badge{background:#fff2;padding:4px 12px;border-radius:20px;font-size:12px}
+.tab-btn{background:none;border:none;color:#ffffffaa;font-size:13px;padding:8px 18px;cursor:pointer;border-bottom:2px solid transparent;transition:.2s;font-family:var(--font)}
+.tab-btn.active{color:#fff;border-bottom-color:#fff}
+
+/* ── LAYOUT ── */
+.container{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+.page{display:none}.page.active{display:block}
+
+/* ── CARD ── */
+.card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:24px;margin-bottom:20px}
+.card-head{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--sky)}
+
+/* ── SECTION BANNER ── */
+.sec-banner{background:var(--navy);color:#fff;padding:10px 18px;border-radius:8px 8px 0 0;font-weight:700;font-size:14px;letter-spacing:.4px;margin-bottom:0}
+.sec-body{background:var(--white);border:1px solid var(--border);border-top:none;border-radius:0 0 8px 8px;padding:20px;margin-bottom:20px}
+
+/* ── FORM ELEMENTS ── */
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:600;color:var(--navy2);margin-bottom:6px;font-size:13px}
+.field label .req{color:var(--red);margin-left:3px}
+.field input[type=text],.field input[type=email],.field textarea,.field select{
+  width:100%;padding:8px 12px;border:1px solid #c5d0e0;border-radius:6px;
+  font-family:var(--font);font-size:13px;background:#fafcff;
+  transition:border .2s;outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--navy2);background:#fff}
+.field textarea{resize:vertical;min-height:64px}
+
+.radio-group,.check-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.radio-group label,.check-group label{
+  display:flex;align-items:center;gap:6px;
+  background:var(--lgray);border:1px solid var(--border);border-radius:20px;
+  padding:6px 14px;cursor:pointer;font-size:13px;transition:.15s;user-select:none}
+.radio-group label:hover,.check-group label:hover{background:var(--sky);border-color:var(--navy2)}
+.radio-group input,.check-group input{accent-color:var(--navy2)}
+label.selected{background:var(--sky)!important;border-color:var(--navy2)!important;font-weight:600}
+
+/* ── SUBJECT TABLE ── */
+.sem-block{margin-bottom:28px}
+.sem-title{background:var(--sky);color:var(--navy);font-weight:700;font-size:13px;
+  padding:8px 14px;border-radius:6px 6px 0 0;border:1px solid var(--border)}
+.subj-table{width:100%;border-collapse:collapse;font-size:12px}
+.subj-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:left;font-size:12px;font-weight:600}
+.subj-table td{padding:10px;border-bottom:1px solid var(--border);vertical-align:middle}
+.subj-table tr:nth-child(even) td{background:var(--stripe)}
+.subj-table tr:hover td{background:var(--skyL)}
+.code-pill{background:var(--sky);color:var(--navy);padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;white-space:nowrap}
+.star-row{display:flex;gap:4px;align-items:center}
+.star{font-size:20px;cursor:pointer;color:#d0d8e8;transition:.15s;line-height:1}
+.star.on{color:#f5a623}
+.star:hover,.star:hover~.star{color:#f5a623}
+.star-row:hover .star{color:#f5a623}
+.star-row .star.off-hover{color:#d0d8e8}
+.rating-label{font-size:11px;color:var(--gray);margin-left:6px;min-width:110px}
+.comment-inp{width:100%;padding:5px 8px;border:1px solid #c5d0e0;border-radius:5px;font-size:12px;font-family:var(--font);background:#fafcff}
+.comment-inp:focus{border-color:var(--navy2);outline:none}
+
+/* ── BUTTONS ── */
+.btn{display:inline-block;padding:10px 28px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;border:none;font-family:var(--font);transition:.15s}
+.btn-primary{background:var(--navy);color:#fff}.btn-primary:hover{background:var(--navy2)}
+.btn-success{background:#1a7a3c;color:#fff}.btn-success:hover{background:#166035}
+.btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}.btn-outline:hover{background:var(--sky)}
+.btn-sm{padding:6px 14px;font-size:12px}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#a00000}
+
+/* ── PROGRESS ── */
+.progress-bar{height:6px;background:#dde3ed;border-radius:3px;margin:12px 0 20px}
+.progress-fill{height:6px;background:linear-gradient(90deg,var(--navy2),#4a90d9);border-radius:3px;transition:.4s}
+.step-info{font-size:12px;color:var(--gray);margin-bottom:4px}
+
+/* ── ANALYTICS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:24px}
+.stat-card{background:var(--navy);color:#fff;border-radius:8px;padding:16px;text-align:center}
+.stat-card .val{font-size:28px;font-weight:700}
+.stat-card .lbl{font-size:11px;opacity:.8;margin-top:4px}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.chart-wrap{background:#fff;border:1px solid var(--border);border-radius:8px;padding:16px}
+.chart-wrap h3{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px}
+.chart-wrap canvas{max-height:240px}
+.chart-full{grid-column:1/-1}
+.table-scroll{overflow-x:auto}
+.data-table{width:100%;border-collapse:collapse;font-size:12px}
+.data-table th{background:var(--navy);color:#fff;padding:7px 10px;text-align:left}
+.data-table td{padding:7px 10px;border-bottom:1px solid var(--border)}
+.data-table tr:nth-child(even) td{background:var(--stripe)}
+.rating-bar{height:8px;background:var(--sky);border-radius:4px;display:inline-block;margin-right:6px;vertical-align:middle}
+.rating-fill{height:8px;border-radius:4px}
+.badge-cat{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
+.bc-acad{background:#dbeafe;color:#1e40af}
+.bc-ind{background:#dcfce7;color:#166534}
+.bc-alum{background:#fef9c3;color:#854d0e}
+.bc-stu{background:#fce7f3;color:#9d174d}
+.bc-rd{background:#ede9fe;color:#5b21b6}
+
+/* ── ALERTS ── */
+.alert{padding:12px 16px;border-radius:8px;margin-bottom:16px;font-size:13px}
+.alert-success{background:var(--gfill);color:var(--green);border:1px solid #b7dcaa}
+.alert-info{background:var(--skyL);color:var(--navy2);border:1px solid var(--sky)}
+.alert-warn{background:#fff8e7;color:#7a4f00;border:1px solid #f5d08a}
+
+@media(max-width:640px){
+  .chart-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .star{font-size:18px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div>
+    <div style="font-size:11px;opacity:.7;margin-bottom:2px">AIPH&HA · Amity University Noida</div>
+    <h1>B.Sc. HIM — Curriculum Feedback</h1>
+  </div>
+  <div style="display:flex;gap:6px;align-items:center">
+    <button class="tab-btn active" onclick="showPage('form',this)">📝 Feedback Form</button>
+    <button class="tab-btn" onclick="showPage('dashboard',this)">📊 Analytics Dashboard</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ FORM PAGE -->
+<div id="page-form" class="page active">
+<div class="container">
+
+  <!-- Hero -->
+  <div class="card" style="border-top:4px solid var(--navy);text-align:center;padding:28px">
+    <div style="font-size:22px;font-weight:800;color:var(--navy);margin-bottom:6px">Stakeholder Feedback Form</div>
+    <div style="font-size:16px;font-weight:600;color:var(--red);margin-bottom:8px">B.Sc. Health Information Management (HIM)</div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:14px">NCAHP Approved Curriculum · Academic Year 2025–26 · AAB Process</div>
+    <div class="alert alert-info" style="text-align:left;max-width:600px;margin:0 auto">
+      <strong>📋 Instructions:</strong> Review the subject list for each semester and rate each subject (1–6 stars).
+      Then answer the programme-level questions in Section C. Takes approximately <strong>12–15 minutes</strong>.<br><br>
+      <strong>⭐ Rating scale:</strong> 1 = Poor · 2 = Needs Improvement · 3 = Moderate · 4 = Good · 5 = Very Good · 6 = Excellent
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div style="margin-bottom:4px">
+    <div class="step-info" id="progress-text">Section 1 of 3</div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:33%"></div></div>
+  </div>
+
+  <!-- SECTION A -->
+  <div id="sec-A">
+    <div class="sec-banner">SECTION A — Respondent Profile</div>
+    <div class="sec-body">
+      <div class="field">
+        <label>Full Name <span class="req">*</span></label>
+        <input type="text" id="f-name" placeholder="Enter your full name">
+      </div>
+      <div class="field">
+        <label>Category of Respondent <span class="req">*</span></label>
+        <div class="radio-group" id="f-cat">
+          <label><input type="radio" name="cat" value="Academician"> Academician</label>
+          <label><input type="radio" name="cat" value="Industry Professional"> Industry Professional</label>
+          <label><input type="radio" name="cat" value="Alumni"> Alumni</label>
+          <label><input type="radio" name="cat" value="Student"> Student</label>
+          <label><input type="radio" name="cat" value="R&D / Research"> R&amp;D / Research</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Name of Organisation / Institute <span class="req">*</span></label>
+        <input type="text" id="f-org" placeholder="e.g. Apollo Hospital / Amity University">
+      </div>
+      <div class="field">
+        <label>Designation / Role</label>
+        <input type="text" id="f-desig" placeholder="e.g. Medical Records Officer / Professor">
+      </div>
+      <div class="field">
+        <label>Email Address <span style="color:var(--gray);font-weight:400">(optional)</span></label>
+        <input type="email" id="f-email" placeholder="your@email.com">
+      </div>
+      <div class="field">
+        <label>Syllabus Link (pre-filled by coordinator)</label>
+        <input type="text" id="f-syllabus" value="[Paste Google Drive syllabus link here]" style="color:var(--navy2)">
+      </div>
+      <div style="text-align:right;margin-top:8px">
+        <button class="btn btn-primary" onclick="goSec('B')">Next: Semester Ratings →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION B -->
+  <div id="sec-B" style="display:none">
+    <div class="sec-banner">SECTION B — Semester-wise Subject Rating</div>
+    <div class="sec-body">
+      <div class="alert alert-info" style="margin-bottom:18px">
+        Rate each subject from <strong>1 (Poor)</strong> to <strong>6 (Excellent)</strong> by clicking the stars.
+        Add optional comments in the text box. Hover over stars to see the rating label.
+      </div>
+      <div id="sem-blocks"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px">
+        <button class="btn btn-outline" onclick="goSec('A')">← Back</button>
+        <button class="btn btn-primary" onclick="goSec('C')">Next: Programme Assessment →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION C -->
+  <div id="sec-C" style="display:none">
+    <div class="sec-banner">SECTION C — Overall Programme Assessment</div>
+    <div class="sec-body">
+      <div class="alert alert-info" style="margin-bottom:18px">These questions relate to the <strong>B.Sc. HIM programme as a whole</strong>.</div>
+
+      <div class="field">
+        <label>Q6. Overall rating for the B.Sc. HIM programme curriculum</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q6" value="6"> ⭐ Excellent (6)</label>
+          <label><input type="radio" name="q6" value="5"> Very Good (5)</label>
+          <label><input type="radio" name="q6" value="4"> Good (4)</label>
+          <label><input type="radio" name="q6" value="3"> Moderate (3)</label>
+          <label><input type="radio" name="q6" value="2"> Needs Improvement (2)</label>
+          <label><input type="radio" name="q6" value="1"> Poor (1)</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Q7. How relevant is a B.Sc. HIM undergraduate course in the current healthcare landscape?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q7" value="Highly Relevant"> Highly Relevant</label>
+          <label><input type="radio" name="q7" value="Moderately Relevant"> Moderately Relevant</label>
+          <label><input type="radio" name="q7" value="Somewhat Relevant"> Somewhat Relevant</label>
+          <label><input type="radio" name="q7" value="Not Relevant"> Not Relevant</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Q8. What level of demand do you anticipate for B.Sc. HIM graduates among employers?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q8" value="Very High"> Very High</label>
+          <label><input type="radio" name="q8" value="High"> High</label>
+          <label><input type="radio" name="q8" value="Moderate"> Moderate</label>
+          <label><input type="radio" name="q8" value="Low"> Low</label>
+          <label><input type="radio" name="q8" value="Uncertain"> Uncertain</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Q9. Which sector will benefit most from B.Sc. HIM graduates? <span style="font-weight:400;color:var(--gray)">(Select all that apply)</span></label>
+        <div class="check-group" id="q9">
+          <label><input type="checkbox" value="Hospitals & Clinics"> Hospitals &amp; Clinics</label>
+          <label><input type="checkbox" value="Health Insurance"> Health Insurance</label>
+          <label><input type="checkbox" value="Government / Public Health"> Government / Public Health</label>
+          <label><input type="checkbox" value="Healthcare IT / Informatics"> Healthcare IT / Informatics</label>
+          <label><input type="checkbox" value="Research & Academia"> Research &amp; Academia</label>
+          <label><input type="checkbox" value="Telemedicine / Digital Health"> Telemedicine / Digital Health</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Q10. Which skills should be emphasised most? <span style="font-weight:400;color:var(--gray)">(Select up to 3)</span></label>
+        <div class="check-group" id="q10">
+          <label><input type="checkbox" value="Clinical Coding (ICD/CPT)"> Clinical Coding (ICD/CPT)</label>
+          <label><input type="checkbox" value="Electronic Health Records"> Electronic Health Records</label>
+          <label><input type="checkbox" value="Data Analytics & Biostatistics"> Data Analytics &amp; Biostatistics</label>
+          <label><input type="checkbox" value="Medical Terminology"> Medical Terminology</label>
+          <label><input type="checkbox" value="Health Law & Ethics"> Health Law &amp; Ethics</label>
+          <label><input type="checkbox" value="AI / Digital Health Tech"> AI / Digital Health Tech</label>
+          <label><input type="checkbox" value="Hospital Administration"> Hospital Administration</label>
+          <label><input type="checkbox" value="Research Methodology"> Research Methodology</label>
+          <label><input type="checkbox" value="Communication & Soft Skills"> Communication &amp; Soft Skills</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Q11. Is the overall course content relevant to current industry and healthcare needs?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q11" value="Yes"> Yes</label>
+          <label><input type="radio" name="q11" value="Partially"> Partially</label>
+          <label><input type="radio" name="q11" value="No"> No</label>
+        </div>
+        <textarea id="q11-comment" placeholder="If Partially or No — please specify (optional)" style="margin-top:8px;width:100%;padding:8px;border:1px solid #c5d0e0;border-radius:6px;font-family:var(--font);font-size:13px;resize:vertical;min-height:56px"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Q12. Do the course learning outcomes clearly define what students will achieve?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q12" value="Yes"> Yes</label>
+          <label><input type="radio" name="q12" value="No"> No</label>
+          <label><input type="radio" name="q12" value="Partially"> Partially</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Q13. Is the curriculum appropriate for undergraduate (B.Sc.) level in depth and complexity?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q13" value="Yes"> Yes</label>
+          <label><input type="radio" name="q13" value="No"> No</label>
+          <label><input type="radio" name="q13" value="Needs adjustment"> Needs adjustment</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Q14. Do you suggest changes to the credit weightage of any module or semester?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="q14" value="Yes"> Yes</label>
+          <label><input type="radio" name="q14" value="No"> No</label>
+        </div>
+        <textarea id="q14-comment" placeholder="If Yes — please specify (optional)" style="margin-top:8px;width:100%;padding:8px;border:1px solid #c5d0e0;border-radius:6px;font-family:var(--font);font-size:13px;resize:vertical;min-height:56px"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Q15. What additional topics or skills should be added to make graduates more industry-ready?</label>
+        <textarea id="q15" placeholder="Your suggestions..." style="width:100%;padding:8px;border:1px solid #c5d0e0;border-radius:6px;font-family:var(--font);font-size:13px;resize:vertical;min-height:72px"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Q16. Any other suggestions to improve the B.Sc. HIM programme curriculum?</label>
+        <textarea id="q16" placeholder="Any other thoughts..." style="width:100%;padding:8px;border:1px solid #c5d0e0;border-radius:6px;font-family:var(--font);font-size:13px;resize:vertical;min-height:72px"></textarea>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;margin-top:12px;align-items:center">
+        <button class="btn btn-outline" onclick="goSec('B')">← Back</button>
+        <button class="btn btn-success" onclick="submitForm()" style="font-size:15px;padding:12px 36px">Submit Feedback ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div id="sec-done" style="display:none">
+    <div class="card" style="text-align:center;padding:40px;border-top:4px solid #1a7a3c">
+      <div style="font-size:48px;margin-bottom:16px">✅</div>
+      <div style="font-size:20px;font-weight:700;color:#1a7a3c;margin-bottom:8px">Thank you for your feedback!</div>
+      <div style="color:var(--gray);margin-bottom:20px">Your response has been recorded. It will be used for curriculum improvement and AAB documentation.</div>
+      <div style="font-size:13px;color:var(--navy2)">AIPH&HA · Amity University Noida · B.Sc. HIM · 2025–26</div>
+      <div style="margin-top:20px">
+        <button class="btn btn-outline btn-sm" onclick="location.reload()">Submit Another Response</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ DASHBOARD PAGE -->
+<div id="page-dashboard" class="page">
+<div class="container">
+
+  <div class="card" style="border-top:4px solid var(--navy);display:flex;justify-content:space-between;align-items:center;padding:18px 24px">
+    <div>
+      <div style="font-size:16px;font-weight:700;color:var(--navy)">Analytics Dashboard</div>
+      <div style="font-size:12px;color:var(--gray)">B.Sc. HIM Curriculum Feedback · Live Results</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-outline btn-sm" onclick="refreshDashboard()">🔄 Refresh</button>
+      <button class="btn btn-sm btn-red" onclick="if(confirm('Clear ALL responses? This cannot be undone.'))clearData()">🗑 Clear Data</button>
+    </div>
+  </div>
+
+  <div id="dash-empty" class="alert alert-warn" style="display:none">
+    No responses yet. Share the form link and responses will appear here automatically.
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="stats-grid" id="kpi-grid">
+    <div class="stat-card"><div class="val" id="kpi-total">0</div><div class="lbl">Total Responses</div></div>
+    <div class="stat-card" style="background:var(--navy2)"><div class="val" id="kpi-avg">—</div><div class="lbl">Avg Programme Rating</div></div>
+    <div class="stat-card" style="background:#1a7a3c"><div class="val" id="kpi-industry">0</div><div class="lbl">Industry Respondents</div></div>
+    <div class="stat-card" style="background:#7b3f00"><div class="val" id="kpi-acad">0</div><div class="lbl">Academia Respondents</div></div>
+  </div>
+
+  <!-- Charts row 1 -->
+  <div class="chart-grid">
+    <div class="chart-wrap">
+      <h3>Respondent Category Breakdown</h3>
+      <canvas id="chart-cat"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <h3>Overall Programme Rating Distribution</h3>
+      <canvas id="chart-overall"></canvas>
+    </div>
+  </div>
+
+  <!-- Charts row 2 -->
+  <div class="chart-grid">
+    <div class="chart-wrap">
+      <h3>Programme Relevance (Q7)</h3>
+      <canvas id="chart-relevance"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <h3>Anticipated Graduate Demand (Q8)</h3>
+      <canvas id="chart-demand"></canvas>
+    </div>
+  </div>
+
+  <!-- Sector + Skills -->
+  <div class="chart-grid">
+    <div class="chart-wrap">
+      <h3>Sectors Benefiting Most (Q9)</h3>
+      <canvas id="chart-sectors"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <h3>Skills to Emphasise (Q10)</h3>
+      <canvas id="chart-skills"></canvas>
+    </div>
+  </div>
+
+  <!-- Semester ratings heatmap -->
+  <div class="chart-wrap chart-full" style="margin-bottom:20px">
+    <h3>Average Subject Ratings by Semester</h3>
+    <canvas id="chart-semesters" style="max-height:280px"></canvas>
+  </div>
+
+  <!-- Subject ratings table -->
+  <div class="card">
+    <div class="card-head">Subject-level Average Ratings (all semesters)</div>
+    <div class="table-scroll">
+      <table class="data-table" id="subj-table">
+        <thead><tr>
+          <th>Code</th><th>Subject</th><th>Semester</th>
+          <th>Avg Rating</th><th>Responses</th><th>Distribution</th>
+        </tr></thead>
+        <tbody id="subj-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Open comments -->
+  <div class="card">
+    <div class="card-head">Open Suggestions (Q15 &amp; Q16)</div>
+    <div id="comments-list" style="font-size:13px;line-height:1.7"></div>
+  </div>
+
+  <!-- Raw responses -->
+  <div class="card">
+    <div class="card-head">All Submissions</div>
+    <div class="table-scroll">
+      <table class="data-table" id="raw-table">
+        <thead><tr><th>#</th><th>Name</th><th>Category</th><th>Organisation</th><th>Overall</th><th>Relevance</th><th>Date</th></tr></thead>
+        <tbody id="raw-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════════════════════════
+const SEMESTERS = [
+  { sem:"Semester I", subjects:[
+    {code:"BHIM-01",title:"Anatomy"},
+    {code:"BHIM-02",title:"Physiology"},
+    {code:"BHIM-03",title:"Fundamentals of IT"},
+    {code:"BHIM-04",title:"Medical Ethics & Professional Values"},
+    {code:"BHIM-05",title:"Communication Skills"},
+    {code:"BHIM-06",title:"Foundations of HIM"},
+    {code:"BHIM-07",title:"Intro to Healthcare Delivery System"},
+  ]},
+  { sem:"Semester II", subjects:[
+    {code:"BHIM-08",title:"Basics of Pharmacology"},
+    {code:"BHIM-09",title:"Microbiology & Pathology"},
+    {code:"BHIM-10",title:"General Psychology"},
+    {code:"BHIM-11",title:"Environmental Sciences & Indian Constitution"},
+    {code:"BHIM-12",title:"Medical Terminology – I"},
+    {code:"BHIM-13",title:"Database Management System"},
+    {code:"BHIM-14",title:"HIM Practicum – I"},
+  ]},
+  { sem:"Semester III", subjects:[
+    {code:"BHIM-15",title:"Foundations of Management"},
+    {code:"BHIM-16",title:"Medical Terminology – II"},
+    {code:"BHIM-17",title:"HIM Systems"},
+    {code:"BHIM-18",title:"Healthcare Quality & Hospital Statistics"},
+    {code:"BHIM-19",title:"HIM Practicum – II"},
+    {code:"BHIM-20",title:"Open Elective – I"},
+  ]},
+  { sem:"Semester IV", subjects:[
+    {code:"BHIM-21",title:"Biostatistics & Research Methodology"},
+    {code:"BHIM-22",title:"Organisation & Planning of HIM Dept."},
+    {code:"BHIM-23",title:"Health Insurance Management"},
+    {code:"BHIM-24",title:"Application of HIM in Non-Traditional Settings"},
+    {code:"BHIM-25",title:"Hospital Accounting"},
+    {code:"BHIM-26",title:"Consumer Digital Health"},
+    {code:"BHIM-27",title:"Program Elective – I"},
+  ]},
+  { sem:"Semester V", subjects:[
+    {code:"BHIM-28",title:"Electronic Health Records"},
+    {code:"BHIM-29",title:"Healthcare Policies & Standards"},
+    {code:"BHIM-30",title:"Disease Classification & Nomenclature"},
+    {code:"BHIM-31",title:"Hospital Organisation & Administration"},
+    {code:"BHIM-32",title:"Information Governance & Data Privacy"},
+    {code:"BHIM-33",title:"HIM Systems Analysis & Design"},
+    {code:"BHIM-34",title:"Open Elective – II"},
+  ]},
+  { sem:"Semester VI", subjects:[
+    {code:"BHIM-35",title:"Human Resource Management"},
+    {code:"BHIM-36",title:"Disease Coding for Health Insurance"},
+    {code:"BHIM-37",title:"Advances in HIM"},
+    {code:"BHIM-38",title:"Professional Practices in HIM"},
+    {code:"BHIM-39",title:"Clinical Decision Support System & IS"},
+    {code:"BHIM-40",title:"Medical Transcription (Practical)"},
+    {code:"BHIM-41",title:"Program Elective – II"},
+  ]},
+  { sem:"Semester VII–VIII", subjects:[
+    {code:"Internship",title:"Internship / Externship (2000 hours)"},
+  ]},
+];
+
+const STORAGE_KEY = "bschim_feedback_v2";
+const LABELS = ["Poor","Needs Impr.","Moderate","Good","Very Good","Excellent"];
+const COLORS = ["#e74c3c","#e67e22","#f1c40f","#2ecc71","#3498db","#1F3864"];
+
+// ══════════════════════════════════════════════════════════════════
+// STORAGE
+// ══════════════════════════════════════════════════════════════════
+function loadResponses(){
+  try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"); }catch{ return []; }
+}
+function saveResponses(arr){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); }catch(e){ console.warn(e); }
+}
+
+// ══════════════════════════════════════════════════════════════════
+// BUILD FORM — semester tables
+// ══════════════════════════════════════════════════════════════════
+function buildSemTables(){
+  const wrap = document.getElementById("sem-blocks");
+  wrap.innerHTML = "";
+  SEMESTERS.forEach((sem,si)=>{
+    const div = document.createElement("div");
+    div.className="sem-block";
+    let rows="";
+    sem.subjects.forEach((s,idx)=>{
+      rows+=`<tr>
+        <td><span class="code-pill">${s.code}</span></td>
+        <td style="font-weight:500">${s.title}</td>
+        <td>
+          <div class="star-row" id="stars-${s.code}">
+            ${[1,2,3,4,5,6].map(v=>`<span class="star" data-val="${v}" data-code="${s.code}" onclick="setStar('${s.code}',${v})" title="${LABELS[v-1]}">★</span>`).join("")}
+            <span class="rating-label" id="rl-${s.code}">Not rated</span>
+          </div>
+        </td>
+        <td><input class="comment-inp" id="cmt-${s.code}" type="text" placeholder="Optional comment…"></td>
+      </tr>`;
+    });
+    div.innerHTML=`
+      <div class="sem-title">📚 ${sem.sem} — ${sem.subjects.length} subject${sem.subjects.length>1?"s":""}</div>
+      <table class="subj-table">
+        <thead><tr><th style="width:110px">Code</th><th>Subject Title</th><th style="width:240px">Rating (hover to preview)</th><th style="width:180px">Comment (optional)</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+    wrap.appendChild(div);
+  });
+}
+
+const starRatings={};
+function setStar(code, val){
+  starRatings[code]=val;
+  const row=document.getElementById("stars-"+code);
+  row.querySelectorAll(".star").forEach(s=>{
+    s.classList.toggle("on", +s.dataset.val<=val);
+  });
+  document.getElementById("rl-"+code).textContent = LABELS[val-1]+" ("+val+")";
+}
+
+// ══════════════════════════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════════════════════════
+function goSec(sec){
+  ["A","B","C","done"].forEach(s=>{ const el=document.getElementById("sec-"+s); if(el) el.style.display="none"; });
+  document.getElementById("sec-"+sec).style.display="block";
+  const fill={"A":"33%","B":"66%","C":"90%","done":"100%"};
+  const txt={"A":"Section 1 of 3 — Respondent Profile","B":"Section 2 of 3 — Semester Ratings","C":"Section 3 of 3 — Programme Assessment","done":"Complete"};
+  document.getElementById("progress-fill").style.width=fill[sec]||"100%";
+  document.getElementById("progress-text").textContent=txt[sec]||"";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// ══════════════════════════════════════════════════════════════════
+// SUBMIT
+// ══════════════════════════════════════════════════════════════════
+function getChecked(name){ return document.querySelector(`input[name="${name}"]:checked`)?.value||""; }
+function getMulti(groupId){ return [...document.querySelectorAll(`#${groupId} input:checked`)].map(c=>c.value); }
+
+function submitForm(){
+  const name=document.getElementById("f-name").value.trim();
+  const cat=getChecked("cat");
+  const org=document.getElementById("f-org").value.trim();
+  if(!name||!cat||!org){ alert("Please fill in Name, Category, and Organisation before submitting."); return; }
+
+  // Collect subject ratings
+  const subjectRatings={};
+  SEMESTERS.forEach(sem=>sem.subjects.forEach(s=>{
+    subjectRatings[s.code]={
+      rating: starRatings[s.code]||0,
+      comment: document.getElementById("cmt-"+s.code)?.value.trim()||""
+    };
+  }));
+
+  const entry={
+    ts: new Date().toISOString(),
+    name, cat, org,
+    desig: document.getElementById("f-desig").value.trim(),
+    email: document.getElementById("f-email").value.trim(),
+    subjectRatings,
+    q6: getChecked("q6"),
+    q7: getChecked("q7"),
+    q8: getChecked("q8"),
+    q9: getMulti("q9"),
+    q10: getMulti("q10"),
+    q11: getChecked("q11"),
+    q11c: document.getElementById("q11-comment").value.trim(),
+    q12: getChecked("q12"),
+    q13: getChecked("q13"),
+    q14: getChecked("q14"),
+    q14c: document.getElementById("q14-comment").value.trim(),
+    q15: document.getElementById("q15").value.trim(),
+    q16: document.getElementById("q16").value.trim(),
+  };
+
+  const arr=loadResponses();
+  arr.push(entry);
+  saveResponses(arr);
+  goSec("done");
+}
+
+// ══════════════════════════════════════════════════════════════════
+// PAGE SWITCHING
+// ══════════════════════════════════════════════════════════════════
+function showPage(id, btn){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+  document.getElementById("page-"+id).classList.add("active");
+  if(btn) btn.classList.add("active");
+  if(id==="dashboard") refreshDashboard();
+}
+
+// ══════════════════════════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════════════════════════
+let charts={};
+function destroyChart(id){ if(charts[id]){ charts[id].destroy(); delete charts[id]; } }
+
+function freq(arr, keys){
+  const m={};
+  keys.forEach(k=>m[k]=0);
+  arr.forEach(v=>{ if(m[v]!==undefined) m[v]++; else m[v]=(m[v]||0)+1; });
+  return m;
+}
+
+function refreshDashboard(){
+  const responses = loadResponses();
+  const n = responses.length;
+  document.getElementById("dash-empty").style.display = n===0?"block":"none";
+
+  // KPIs
+  document.getElementById("kpi-total").textContent = n;
+  if(n>0){
+    const avg = responses.map(r=>+r.q6||0).filter(v=>v>0);
+    document.getElementById("kpi-avg").textContent = avg.length ? (avg.reduce((a,b)=>a+b,0)/avg.length).toFixed(1) : "—";
+    document.getElementById("kpi-industry").textContent = responses.filter(r=>r.cat==="Industry Professional").length;
+    document.getElementById("kpi-acad").textContent = responses.filter(r=>r.cat==="Academician").length;
+  } else {
+    document.getElementById("kpi-avg").textContent="—";
+    document.getElementById("kpi-industry").textContent="0";
+    document.getElementById("kpi-acad").textContent="0";
+  }
+
+  if(n===0) return;
+
+  // Chart: Category
+  {
+    const cats=["Academician","Industry Professional","Alumni","Student","R&D / Research"];
+    const f=freq(responses.map(r=>r.cat), cats);
+    destroyChart("cat");
+    charts["cat"]=new Chart(document.getElementById("chart-cat"),{
+      type:"doughnut",
+      data:{ labels:cats, datasets:[{ data:cats.map(c=>f[c]||0),
+        backgroundColor:["#3b82f6","#22c55e","#eab308","#ec4899","#8b5cf6"],
+        borderWidth:2, borderColor:"#fff" }] },
+      options:{ plugins:{ legend:{ position:"bottom", labels:{ font:{size:11} } } }, cutout:"55%" }
+    });
+  }
+
+  // Chart: Overall rating
+  {
+    const vals=[1,2,3,4,5,6];
+    const f=freq(responses.map(r=>r.q6).filter(Boolean), vals.map(String));
+    destroyChart("overall");
+    charts["overall"]=new Chart(document.getElementById("chart-overall"),{
+      type:"bar",
+      data:{ labels:LABELS, datasets:[{ label:"Responses",
+        data:vals.map(v=>f[String(v)]||0),
+        backgroundColor:COLORS, borderRadius:4 }] },
+      options:{ plugins:{ legend:{ display:false } },
+        scales:{ y:{ beginAtZero:true, ticks:{ stepSize:1 } } } }
+    });
+  }
+
+  // Chart: Relevance
+  {
+    const opts=["Highly Relevant","Moderately Relevant","Somewhat Relevant","Not Relevant"];
+    const f=freq(responses.map(r=>r.q7).filter(Boolean), opts);
+    destroyChart("relevance");
+    charts["relevance"]=new Chart(document.getElementById("chart-relevance"),{
+      type:"doughnut",
+      data:{ labels:opts, datasets:[{ data:opts.map(o=>f[o]||0),
+        backgroundColor:["#1F3864","#2E5496","#70A0D0","#B8D0EC"], borderWidth:2, borderColor:"#fff" }] },
+      options:{ plugins:{ legend:{ position:"bottom", labels:{ font:{size:11} } } }, cutout:"50%" }
+    });
+  }
+
+  // Chart: Demand
+  {
+    const opts=["Very High","High","Moderate","Low","Uncertain"];
+    const f=freq(responses.map(r=>r.q8).filter(Boolean), opts);
+    destroyChart("demand");
+    charts["demand"]=new Chart(document.getElementById("chart-demand"),{
+      type:"bar",
+      data:{ labels:opts, datasets:[{ label:"Responses",
+        data:opts.map(o=>f[o]||0),
+        backgroundColor:["#1a7a3c","#27ae60","#f1c40f","#e74c3c","#95a5a6"], borderRadius:4 }] },
+      options:{ plugins:{ legend:{ display:false } },
+        scales:{ y:{ beginAtZero:true, ticks:{ stepSize:1 } } } }
+    });
+  }
+
+  // Chart: Sectors
+  {
+    const opts=["Hospitals & Clinics","Health Insurance","Government / Public Health","Healthcare IT / Informatics","Research & Academia","Telemedicine / Digital Health"];
+    const counts={}; opts.forEach(o=>counts[o]=0);
+    responses.forEach(r=>(r.q9||[]).forEach(v=>{ if(counts[v]!==undefined) counts[v]++; }));
+    destroyChart("sectors");
+    charts["sectors"]=new Chart(document.getElementById("chart-sectors"),{
+      type:"bar",
+      data:{ labels:opts.map(o=>o.length>22?o.slice(0,22)+"…":o),
+        datasets:[{ label:"Votes", data:opts.map(o=>counts[o]),
+        backgroundColor:"#2E5496", borderRadius:4 }] },
+      options:{ indexAxis:"y", plugins:{ legend:{ display:false } },
+        scales:{ x:{ beginAtZero:true, ticks:{ stepSize:1 } } } }
+    });
+  }
+
+  // Chart: Skills
+  {
+    const opts=["Clinical Coding (ICD/CPT)","Electronic Health Records","Data Analytics & Biostatistics","Medical Terminology","Health Law & Ethics","AI / Digital Health Tech","Hospital Administration","Research Methodology","Communication & Soft Skills"];
+    const counts={}; opts.forEach(o=>counts[o]=0);
+    responses.forEach(r=>(r.q10||[]).forEach(v=>{ if(counts[v]!==undefined) counts[v]++; }));
+    destroyChart("skills");
+    charts["skills"]=new Chart(document.getElementById("chart-skills"),{
+      type:"bar",
+      data:{ labels:opts.map(o=>o.length>22?o.slice(0,22)+"…":o),
+        datasets:[{ label:"Votes", data:opts.map(o=>counts[o]),
+        backgroundColor:"#1a7a3c", borderRadius:4 }] },
+      options:{ indexAxis:"y", plugins:{ legend:{ display:false } },
+        scales:{ x:{ beginAtZero:true, ticks:{ stepSize:1 } } } }
+    });
+  }
+
+  // Chart: Semester avg ratings
+  {
+    const semLabels=[];
+    const semAvgs=[];
+    SEMESTERS.forEach(sem=>{
+      const vals=[];
+      sem.subjects.forEach(s=>{
+        responses.forEach(r=>{
+          const v=r.subjectRatings?.[s.code]?.rating;
+          if(v&&v>0) vals.push(v);
+        });
+      });
+      semLabels.push(sem.sem.replace("Semester ","Sem "));
+      semAvgs.push(vals.length ? +(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(2) : 0);
+    });
+    destroyChart("semesters");
+    charts["semesters"]=new Chart(document.getElementById("chart-semesters"),{
+      type:"bar",
+      data:{ labels:semLabels, datasets:[{ label:"Avg Rating (out of 6)",
+        data:semAvgs, backgroundColor:semAvgs.map(v=>
+          v>=5?"#1a7a3c":v>=4?"#2E5496":v>=3?"#f1c40f":v>0?"#e74c3c":"#d0d8e8"),
+        borderRadius:6 }] },
+      options:{
+        plugins:{ legend:{ display:false } },
+        scales:{ y:{ min:0, max:6, ticks:{ stepSize:1,
+          callback: v=>v>0?[,"Poor","Needs Impr","Moderate","Good","Very Good","Excellent"][v]:""
+        }}}
+      }
+    });
+  }
+
+  // Subject table
+  const tbody=document.getElementById("subj-tbody");
+  tbody.innerHTML="";
+  SEMESTERS.forEach(sem=>{
+    sem.subjects.forEach(s=>{
+      const vals=responses.map(r=>r.subjectRatings?.[s.code]?.rating).filter(v=>v&&v>0);
+      const avg=vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length):0;
+      const dist=[1,2,3,4,5,6].map(v=>vals.filter(x=>x===v).length);
+      const pct=avg/6*100;
+      const color=avg>=5?"#1a7a3c":avg>=4?"#2E5496":avg>=3?"#f1c40f":avg>0?"#e74c3c":"#ccc";
+      tbody.innerHTML+=`<tr>
+        <td><span class="code-pill">${s.code}</span></td>
+        <td>${s.title}</td>
+        <td style="color:#666;font-size:12px">${sem.sem}</td>
+        <td><strong style="color:${color}">${avg?avg.toFixed(1):"—"}</strong> <span style="color:#999;font-size:11px">${avg?"/6":""}</span>
+          <div><span class="rating-bar" style="width:${pct}px"><span class="rating-fill" style="width:100%;background:${color}"></span></span></div>
+        </td>
+        <td style="color:#666">${vals.length}</td>
+        <td style="font-size:11px">${dist.map((c,i)=>`<span style="color:${COLORS[i]}">${LABELS[i][0]}:${c}</span>`).join(" ")}</td>
+      </tr>`;
+    });
+  });
+
+  // Comments
+  const cl=document.getElementById("comments-list");
+  const withComments=responses.filter(r=>r.q15||r.q16);
+  if(withComments.length===0){ cl.innerHTML="<p style='color:#999'>No comments submitted yet.</p>"; }
+  else {
+    cl.innerHTML=withComments.map((r,i)=>`
+      <div style="border-left:3px solid var(--navy2);padding:10px 14px;margin-bottom:14px;background:var(--stripe);border-radius:0 6px 6px 0">
+        <div style="font-size:12px;color:var(--gray);margin-bottom:6px"><strong>${r.name}</strong> · ${r.cat} · ${r.org} · <span>${new Date(r.ts).toLocaleDateString('en-IN')}</span></div>
+        ${r.q15?`<div style="margin-bottom:6px"><span style="font-size:11px;font-weight:600;color:var(--navy2);text-transform:uppercase;letter-spacing:.5px">Q15 — Industry-readiness suggestions:</span><br>${r.q15}</div>`:""}
+        ${r.q16?`<div><span style="font-size:11px;font-weight:600;color:var(--navy2);text-transform:uppercase;letter-spacing:.5px">Q16 — Other suggestions:</span><br>${r.q16}</div>`:""}
+      </div>`).join("");
+  }
+
+  // Raw table
+  const rtbody=document.getElementById("raw-tbody");
+  const catClass={"Academician":"bc-acad","Industry Professional":"bc-ind","Alumni":"bc-alum","Student":"bc-stu","R&D / Research":"bc-rd"};
+  rtbody.innerHTML=responses.slice().reverse().map((r,i)=>`<tr>
+    <td>${responses.length-i}</td>
+    <td>${r.name}</td>
+    <td><span class="badge-cat ${catClass[r.cat]||""}">${r.cat}</span></td>
+    <td>${r.org}</td>
+    <td><strong>${r.q6||"—"}</strong>/6</td>
+    <td>${r.q7||"—"}</td>
+    <td style="font-size:11px;color:#888">${new Date(r.ts).toLocaleDateString('en-IN')}</td>
+  </tr>`).join("");
+}
+
+function clearData(){
+  localStorage.removeItem(STORAGE_KEY);
+  refreshDashboard();
+}
+
+// ══════════════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════════════
+buildSemTables();
+// Highlight radio/checkbox labels on select
+document.addEventListener("change", e=>{
+  if(e.target.type==="radio"){
+    document.querySelectorAll(`input[name="${e.target.name}"]`).forEach(i=>i.parentElement.classList.remove("selected"));
+    e.target.parentElement.classList.add("selected");
+  }
+  if(e.target.type==="checkbox"){
+    e.target.parentElement.classList.toggle("selected", e.target.checked);
+  }
+});
+</script>
+</body>
+</html>
